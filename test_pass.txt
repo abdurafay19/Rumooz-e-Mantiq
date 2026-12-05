@@ -1,0 +1,60 @@
+const int max = 100;
+int count = 0;
+float pi = 3.14;
+bool flag = true;
+bool done = false;
+char grade = 'A';
+string name = "compiler";
+array list = [1, 2, 3];
+
+int square(int n) {
+    return n * n;
+}
+
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    } else {
+        return n * factorial(n - 1);
+    }
+}
+
+if (count < max) {
+    count = count + 1;
+} else {
+    count = count - 1;
+}
+
+while (count < max) {
+    count++;
+}
+count--;
+
+for (count = 0; count < max; count++) {
+    if (count == 50) {
+        output count;
+    }
+}
+
+if (count != max && flag || done) {
+    flag = !done;
+}
+
+if (count >= 1) {
+    done = (count > 0);
+}
+
+int sum = count + max;
+int diff = count - max;
+int prod = count * max;
+int quot = count / max;
+int rem = count % max;
+int power = count ^ 2;
+
+int squared = square(count);
+int fact = factorial(5);
+
+input count;
+output sum;
+output squared;
+output fact;

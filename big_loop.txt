@@ -1,0 +1,7 @@
+int sum = 0;
+int i = 0;
+while (i < 5000000) {
+    sum = sum + i;
+    i = i + 1;
+}
+output sum;
