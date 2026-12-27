@@ -1,0 +1,37 @@
+sabit adad pass_marks = 50;
+
+matn result(adad marks)
+{
+    agar (marks >= pass_marks)
+    {
+        bargard "kamyab";
+    }
+    warna
+    {
+        return "nakaam";
+    }
+}
+
+silsila marks = [82, 47, 65];
+adad i = 0;
+baraye (i = 0; i < 3; i++)
+{
+    khaarij marks[i];
+    output result(marks[i]);
+}
+
+mantiq finished = drogh;
+kasr average = 0.0;
+jabtak (!finished)
+{
+    average = (marks[0] + marks[1] + marks[2]) / 3.0;
+    finished = raast;
+}
+khaarij average;
+
+harf grade = 'B';
+if (average >= 80)
+{
+    grade = 'A';
+}
+output grade;

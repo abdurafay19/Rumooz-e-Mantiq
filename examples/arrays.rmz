@@ -1,0 +1,23 @@
+int sum(array values, int length)
+{
+    int total = 0;
+    int i = 0;
+    for (i = 0; i < length; i++)
+    {
+        int value = values[i];
+        total = total + value;
+    }
+    return total;
+}
+
+array scores = [70, 85, 90];
+append(scores, 95);
+scores[0] = 75;
+output scores;
+output sum(scores, 4);
+
+output remove(scores, 1);
+output scores;
+
+array grid = [[1, 2], [3, 4]];
+output grid[1][0];
