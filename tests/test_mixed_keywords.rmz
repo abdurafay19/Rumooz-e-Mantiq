@@ -8,7 +8,7 @@ int double_it(adad n)
 adad i = 0;
 for (i = start; i < limit; i++)
 {
-    if (i == 2) khaarij "do"; warna output double_it(i);
+    if (i == 2) dikhao "do"; warna output double_it(i);
 }
 bool same = raast == true;
-khaarij same;
+dikhao same;

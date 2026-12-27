@@ -16,7 +16,7 @@ input student_name;
 
 output "Enter section (A/B/C): ";
 harf section;
-dakhil section;
+indiraj section;
 
 output "Enter number of scores: ";
 adad num_scores;
@@ -38,7 +38,7 @@ remove(scores, 0);
 
 output "Did attendance meet requirement? (true/false): ";
 bool attendance_ok;
-dakhil attendance_ok;
+indiraj attendance_ok;
 
 output "Enter bonus marks earned (decimal): ";
 kasr bonus;
@@ -93,56 +93,56 @@ warna
 bool passed = (average >= pass_threshold) && (grade != 'F') && attendance_ok;
 bool needs_review = !passed || !attendance_ok;
 
-khaarij "\nStudent: ";
-khaarij student_name;
-khaarij "\n";
+dikhao "\nStudent: ";
+dikhao student_name;
+dikhao "\n";
 
-khaarij "Section: ";
-khaarij section;
-khaarij "\n";
+dikhao "Section: ";
+dikhao section;
+dikhao "\n";
 
-khaarij "Adjusted scores: ";
-khaarij scores;
-khaarij "\n";
+dikhao "Adjusted scores: ";
+dikhao scores;
+dikhao "\n";
 
-khaarij "Bonus marks: ";
-khaarij bonus;
-khaarij "\n";
+dikhao "Bonus marks: ";
+dikhao bonus;
+dikhao "\n";
 
-khaarij "Average: ";
-khaarij average;
-khaarij "\n";
+dikhao "Average: ";
+dikhao average;
+dikhao "\n";
 
-khaarij "Grade: ";
-khaarij grade;
-khaarij "\n";
+dikhao "Grade: ";
+dikhao grade;
+dikhao "\n";
 
 agar (passed)
 {
-    khaarij "Result: PASS\n";
+    dikhao "Result: PASS\n";
 }
 warna
 {
-    khaarij "Result: FAIL\n";
+    dikhao "Result: FAIL\n";
 }
 
 agar (needs_review)
 {
-    khaarij "Flagged for manual review\n";
+    dikhao "Flagged for manual review\n";
 }
 
-khaarij "2 to the power 3 (recursion check): ";
+dikhao "2 to the power 3 (recursion check): ";
 output power(2, 3);
 output "\n";
 
-khaarij "2 ^ 3 (operator check): ";
+dikhao "2 ^ 3 (operator check): ";
 output 2 ^ 3;
 output "\n";
 
-khaarij "Total is even: ";
+dikhao "Total is even: ";
 output (remainder_check == 0);
 output "\n";
 
-khaarij "Countdown finished at: ";
+dikhao "Countdown finished at: ";
 output countdown;
 output "\n";

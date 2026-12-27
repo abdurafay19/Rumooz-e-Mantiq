@@ -16,7 +16,7 @@ silsila marks = [82, 47, 65];
 adad i = 0;
 baraye (i = 0; i < 3; i++)
 {
-    khaarij marks[i];
+    dikhao marks[i];
     output result(marks[i]);
 }
 
@@ -27,7 +27,7 @@ jabtak (!finished)
     average = (marks[0] + marks[1] + marks[2]) / 3.0;
     finished = raast;
 }
-khaarij average;
+dikhao average;
 
 harf grade = 'B';
 if (average >= 80)

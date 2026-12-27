@@ -37,7 +37,7 @@ static const struct keyword keywords[] = {
     {"warna", KW_ELSE}, {"baraye", KW_FOR}, {"jabtak", KW_WHILE},
     {"bargard", KW_RETURN}, {"matn", KW_STRING}, {"raast", KW_TRUE},
     {"drogh", KW_FALSE}, {"silsila", KW_ARRAY},
-    {"dakhil", KW_INPUT}, {"khaarij", KW_OUTPUT},
+    {"indiraj", KW_INPUT}, {"dikhao", KW_OUTPUT},
 };
 
 #define NUM_KEYWORDS (sizeof(keywords) / sizeof(keywords[0]))

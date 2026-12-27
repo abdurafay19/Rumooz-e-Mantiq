@@ -103,7 +103,7 @@ adad factorial(adad n) {
 
 silsila nums = [1, 2, 3];
 append(nums, factorial(4));
-khaarij nums;
+dikhao nums;
 ```
 
 ```text
@@ -174,8 +174,8 @@ Rafay
 | true | raast |
 | false | drogh |
 | array | silsila |
-| input | dakhil |
-| output | khaarij |
+| input | indiraj |
+| output | dikhao |
 
 There are more programs in [`examples/`](examples), including the fully bilingual [`bilingual.rmz`](examples/bilingual.rmz).
 

@@ -14,21 +14,21 @@ baraye (i = 0; i < hadd; i++)
 {
     agar (i == 1)
     {
-        khaarij dugna(i);
+        dikhao dugna(i);
     }
     warna
     {
-        khaarij i;
+        dikhao i;
     }
 }
 jabtak (i > 0)
 {
     i--;
 }
-dakhil naam;
-khaarij naam;
-khaarij nisf;
-khaarij haraf;
-khaarij theek;
-khaarij ghalat;
-khaarij fehrist;
+indiraj naam;
+dikhao naam;
+dikhao nisf;
+dikhao haraf;
+dikhao theek;
+dikhao ghalat;
+dikhao fehrist;
