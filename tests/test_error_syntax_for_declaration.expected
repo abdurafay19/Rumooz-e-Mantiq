@@ -1,0 +1,5 @@
+Lexical analysis passed: 19 token(s).
+Syntax analysis failed: 2 error(s) found.
+  line 1: expected an expression
+  line 1: expected ';' after for-loop initializer
+exit code: 1

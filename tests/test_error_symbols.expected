@@ -1,0 +1,5 @@
+Lexical analysis failed: 3 error(s) found.
+  line 2: unexpected character '#'
+  line 6: unexpected character '@'
+  line 9: unexpected character '\'
+exit code: 1

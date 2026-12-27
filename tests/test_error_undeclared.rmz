@@ -1,0 +1,12 @@
+output missing;
+absent = 1;
+nothing(1);
+input unknown;
+ghost++;
+append(phantom, 1);
+{
+    int inner = 1;
+}
+output inner;
+if (true) int body = 1;
+output body;

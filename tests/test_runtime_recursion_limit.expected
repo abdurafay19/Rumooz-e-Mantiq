@@ -1,0 +1,8 @@
+Lexical analysis passed: 41 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+1000
+runtime error (line 7): maximum recursion depth exceeded
+exit code: 1

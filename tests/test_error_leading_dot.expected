@@ -1,0 +1,5 @@
+Lexical analysis failed: 3 error(s) found.
+  line 1: unexpected character '.'
+  line 3: unexpected character '.'
+  line 5: unexpected character '.'
+exit code: 1

@@ -1,0 +1,7 @@
+Lexical analysis passed: 808 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+401
+exit code: 0

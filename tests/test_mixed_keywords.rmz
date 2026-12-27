@@ -1,0 +1,14 @@
+const adad limit = 4;
+sabit int start = 1;
+int double_it(adad n)
+{
+    agar (n > 100) return n;
+    else bargard n * 2;
+}
+adad i = 0;
+for (i = start; i < limit; i++)
+{
+    if (i == 2) khaarij "do"; warna output double_it(i);
+}
+bool same = raast == true;
+khaarij same;

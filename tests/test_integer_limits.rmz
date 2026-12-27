@@ -1,0 +1,9 @@
+int largest = 9223372036854775807;
+int smallest = -largest - 1;
+output largest;
+output smallest;
+output largest + 1 == smallest;
+output smallest % -1;
+output 9007199254740993 + 0;
+output 9007199254740993 == 9007199254740992;
+output 3 ^ 39;

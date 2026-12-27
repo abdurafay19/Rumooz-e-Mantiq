@@ -1,0 +1,24 @@
+Lexical analysis passed: 27 token(s).
+Syntax analysis passed.
+Program
+  Decl int x
+    IntLiteral 2
+  Decl array a
+    ArrayLiteral
+      Identifier x
+  ExprStmt
+    Assign a[] =
+      index:
+        IntLiteral 0
+      Binary *
+        Identifier x
+        IntLiteral 3
+  Output
+    Index
+      Identifier a
+      IntLiteral 0
+Semantic analysis passed.
+
+--- program output ---
+6
+exit code: 0

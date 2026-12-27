@@ -1,0 +1,4 @@
+Lexical analysis failed: 2 error(s) found.
+  line 5: unexpected character '&'
+  line 9: unexpected character '`'
+exit code: 1

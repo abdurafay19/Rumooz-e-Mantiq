@@ -1,0 +1,18 @@
+Lexical analysis passed: 107 token(s).
+Syntax analysis passed.
+Semantic analysis failed: 14 error(s) found.
+  line 2: cannot assign to const 'fixed'
+  line 3: cannot modify const 'fixed'
+  line 4: cannot input into const 'fixed'
+  line 5: const 'bare' requires an initializer
+  line 6: array 'untouched' must be initialized
+  line 7: redeclaration of 'fixed' in this scope
+  line 9: cannot append to const array 'frozen'
+  line 10: cannot remove from const array 'frozen'
+  line 11: cannot modify element of const array 'frozen'
+  line 12: 'append' is a reserved built-in function name
+  line 16: function 'no_return' does not return a value on every path
+  line 23: duplicate parameter name 'n' in function 'twice'
+  line 27: 'return' is only valid inside a function
+  line 28: 'twice' is a function; call it with '()'
+exit code: 1

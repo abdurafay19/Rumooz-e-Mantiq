@@ -1,0 +1,4 @@
+int x = 2;
+array a = [x];
+a[0] = x * 3;
+output a[0];

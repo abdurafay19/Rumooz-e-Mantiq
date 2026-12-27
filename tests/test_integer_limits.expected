@@ -1,0 +1,13 @@
+Lexical analysis passed: 47 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+9223372036854775807
+-9223372036854775808
+true
+0
+9007199254740993
+false
+4052555153018976267
+exit code: 0

@@ -1,0 +1,34 @@
+sabit adad hadd = 3;
+kasr nisf = 0.5;
+harf haraf = 'k';
+mantiq theek = raast;
+mantiq ghalat = drogh;
+matn naam = "Rumooz";
+silsila fehrist = [1, 2];
+adad dugna(adad n)
+{
+    bargard n * 2;
+}
+adad i = 0;
+baraye (i = 0; i < hadd; i++)
+{
+    agar (i == 1)
+    {
+        khaarij dugna(i);
+    }
+    warna
+    {
+        khaarij i;
+    }
+}
+jabtak (i > 0)
+{
+    i--;
+}
+dakhil naam;
+khaarij naam;
+khaarij nisf;
+khaarij haraf;
+khaarij theek;
+khaarij ghalat;
+khaarij fehrist;

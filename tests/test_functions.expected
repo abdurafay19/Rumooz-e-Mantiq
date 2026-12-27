@@ -1,0 +1,12 @@
+Lexical analysis passed: 144 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+2
+2.5
+1.5
+[1, 2]
+[1]
+8
+exit code: 0

@@ -1,0 +1,4 @@
+output "before";
+int zero = 0;
+output 10 / zero;
+output "after";

@@ -1,0 +1,12 @@
+Lexical analysis passed: 47 token(s).
+Syntax analysis passed.
+Semantic analysis failed: 8 error(s) found.
+  line 1: use of undeclared identifier 'missing'
+  line 2: assignment to undeclared identifier 'absent'
+  line 3: call to undeclared function 'nothing'
+  line 4: input into undeclared identifier 'unknown'
+  line 5: use of undeclared identifier 'ghost'
+  line 6: use of undeclared identifier 'phantom'
+  line 10: use of undeclared identifier 'inner'
+  line 12: use of undeclared identifier 'body'
+exit code: 1

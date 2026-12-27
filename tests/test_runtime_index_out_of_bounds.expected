@@ -1,0 +1,8 @@
+Lexical analysis passed: 23 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+3
+runtime error (line 3): array index 3 out of bounds (length 3)
+exit code: 1

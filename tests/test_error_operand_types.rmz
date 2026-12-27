@@ -1,0 +1,11 @@
+output "a" + 1;
+output true * 2;
+output "a" < "b";
+output 1 == "1";
+output 1 && true;
+output !5;
+output -"x";
+output [1] == [1];
+string s = "x";
+s++;
+output 5[0];

@@ -1,0 +1,14 @@
+Lexical analysis passed: 56 token(s).
+Syntax analysis passed.
+Semantic analysis failed: 10 error(s) found.
+  line 1: arithmetic operator requires numeric operands, got string and int
+  line 2: arithmetic operator requires numeric operands, got bool and int
+  line 3: relational operator requires numeric operands, got string and string
+  line 4: cannot compare int with string
+  line 5: logical operator requires bool operands, got int
+  line 6: operator '!' requires a bool operand, got int
+  line 7: unary '-' requires a numeric operand, got string
+  line 8: cannot compare array with array
+  line 10: '++'/'--' requires a numeric variable, got string
+  line 11: cannot index a value of type int
+exit code: 1

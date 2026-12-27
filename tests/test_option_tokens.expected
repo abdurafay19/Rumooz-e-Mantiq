@@ -1,0 +1,34 @@
+Lexical analysis passed: 27 token(s).
+  line 1: type=31 lexeme="int"
+  line 1: type=0 lexeme="x"
+  line 1: type=21 lexeme="="
+  line 1: type=1 lexeme="2"
+  line 1: type=18 lexeme=";"
+  line 2: type=44 lexeme="array"
+  line 2: type=0 lexeme="a"
+  line 2: type=21 lexeme="="
+  line 2: type=29 lexeme="["
+  line 2: type=0 lexeme="x"
+  line 2: type=30 lexeme="]"
+  line 2: type=18 lexeme=";"
+  line 3: type=0 lexeme="a"
+  line 3: type=29 lexeme="["
+  line 3: type=1 lexeme="0"
+  line 3: type=30 lexeme="]"
+  line 3: type=21 lexeme="="
+  line 3: type=0 lexeme="x"
+  line 3: type=11 lexeme="*"
+  line 3: type=1 lexeme="3"
+  line 3: type=18 lexeme=";"
+  line 4: type=46 lexeme="output"
+  line 4: type=0 lexeme="a"
+  line 4: type=29 lexeme="["
+  line 4: type=1 lexeme="0"
+  line 4: type=30 lexeme="]"
+  line 4: type=18 lexeme=";"
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+6
+exit code: 0

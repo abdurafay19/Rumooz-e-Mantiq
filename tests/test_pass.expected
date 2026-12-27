@@ -1,0 +1,57 @@
+Lexical analysis passed: 455 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+Enter student name: 
+Enter section (A/B/C): 
+Enter number of scores: 
+Enter score: 
+Enter score: 
+Enter score: 
+Did attendance meet requirement? (true/false): 
+Enter bonus marks earned (decimal): 
+
+Student: 
+Ayesha Khan
+
+
+Section: 
+B
+
+
+Adjusted scores: 
+[82, 91, 76]
+
+
+Bonus marks: 
+4.5
+
+
+Average: 
+84.5
+
+
+Grade: 
+B
+
+
+Result: PASS
+
+2 to the power 3 (recursion check): 
+8
+
+
+2 ^ 3 (operator check): 
+8
+
+
+Total is even: 
+false
+
+
+Countdown finished at: 
+0
+
+
+exit code: 0

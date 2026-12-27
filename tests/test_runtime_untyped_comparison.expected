@@ -1,0 +1,7 @@
+Lexical analysis passed: 31 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+runtime error (line 4): invalid operand types int and string
+exit code: 1

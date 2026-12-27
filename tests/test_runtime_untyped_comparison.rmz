@@ -1,0 +1,4 @@
+array a = [];
+append(a, 5);
+append(a, "x");
+output a[0] == a[1];

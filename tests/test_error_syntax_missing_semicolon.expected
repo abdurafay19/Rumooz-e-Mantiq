@@ -1,0 +1,4 @@
+Lexical analysis passed: 7 token(s).
+Syntax analysis failed: 1 error(s) found.
+  line 2: expected ';'
+exit code: 1

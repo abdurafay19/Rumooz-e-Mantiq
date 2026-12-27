@@ -1,0 +1,28 @@
+const int fixed = 1;
+fixed = 2;
+fixed++;
+input fixed;
+const int bare;
+array untouched;
+int fixed = 3;
+const array frozen = [1];
+append(frozen, 2);
+remove(frozen, 0);
+frozen[0] = 2;
+int append(int n)
+{
+    return n;
+}
+int no_return(int n)
+{
+    if (n > 0)
+    {
+        return 1;
+    }
+}
+int twice(int n, int n)
+{
+    return n;
+}
+return 1;
+output twice;

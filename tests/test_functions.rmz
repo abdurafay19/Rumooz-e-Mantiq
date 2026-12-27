@@ -1,0 +1,41 @@
+int counter = 0;
+int next()
+{
+    counter++;
+    return counter;
+}
+float half(int n)
+{
+    return n / 2.0;
+}
+float widen(int n)
+{
+    return n;
+}
+array push_two(array values)
+{
+    append(values, 2);
+    return values;
+}
+int find_first_over(int limit)
+{
+    int i = 0;
+    while (true)
+    {
+        i++;
+        if (i * i > limit)
+        {
+            return i;
+        }
+    }
+    return 0;
+}
+next();
+next();
+output counter;
+output half(5);
+output widen(3) / 2;
+array original = [1];
+output push_two(original);
+output original;
+output find_first_over(50);

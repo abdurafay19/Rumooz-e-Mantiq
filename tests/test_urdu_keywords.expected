@@ -1,0 +1,15 @@
+Lexical analysis passed: 125 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+0
+2
+2
+Mantiq
+0.5
+k
+true
+false
+[1, 2]
+exit code: 0

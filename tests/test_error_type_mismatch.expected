@@ -1,0 +1,19 @@
+Lexical analysis passed: 101 token(s).
+Syntax analysis passed.
+Semantic analysis failed: 15 error(s) found.
+  line 1: cannot initialize 'a' of type int with a value of type string
+  line 2: cannot initialize 's' of type string with a value of type int
+  line 3: cannot initialize 'narrowed' of type int with a value of type float
+  line 4: cannot initialize 'b' of type bool with a value of type int
+  line 5: cannot assign a value of type bool to 'a' of type int
+  line 6: array elements must all be the same type, got int and string
+  line 8: cannot append a value of type string to an array of int
+  line 9: cannot assign a value of type string to an array element of type int
+  line 10: array index must be an int, got string
+  line 11: if condition must be bool, got int
+  line 12: while condition must be bool, got string
+  line 15: returned type string does not match the function's declared return type int
+  line 17: argument 1 to 'f' has type string, expected int
+  line 18: function 'f' expects 1 argument(s) but got 2
+  line 19: cannot input into array 'ints'
+exit code: 1

@@ -1,0 +1,20 @@
+Lexical analysis passed: 97 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+42
+2.5
+1.5
+z
+
+
+true
+say "hi"
+and \ too
+[1, 2.5, 3]
+0
+0
+false
+
+exit code: 0

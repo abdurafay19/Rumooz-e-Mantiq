@@ -1,0 +1,13 @@
+Lexical analysis passed: 27 token(s).
+Syntax analysis failed: 10 error(s) found.
+  line 1: expected an identifier after type
+  line 2: expected ')' after expression
+  line 3: expected ';'
+  line 3: expected a parameter type
+  line 3: expected ')' after parameters
+  line 6: expected '{' to begin function body
+  line 6: expected an expression
+  line 7: expected ';'
+  line 7: expected an identifier after 'input'
+  line 8: left-hand side of '=' must be a variable or array element
+exit code: 1

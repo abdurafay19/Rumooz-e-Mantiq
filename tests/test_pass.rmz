@@ -1,60 +1,148 @@
-const int max = 100;
-int count = 0;
-float pi = 3.14;
-bool flag = true;
-bool done = false;
-char grade = 'A';
-string name = "compiler";
-array list = [1, 2, 3];
+const int max_score = 100;
+sabit adad pass_threshold = 60;
 
-int square(int n) {
-    return n * n;
-}
-
-int factorial(int n) {
-    if (n <= 1) {
-        return 1;
-    } else {
-        return n * factorial(n - 1);
+int power(int base, int exp)
+{
+    agar (exp <= 0)
+    {
+        bargard 1;
     }
+    bargard base * power(base, exp - 1);
 }
 
-if (count < max) {
-    count = count + 1;
-} else {
-    count = count - 1;
+output "Enter student name: ";
+string student_name = "";
+input student_name;
+
+output "Enter section (A/B/C): ";
+harf section;
+dakhil section;
+
+output "Enter number of scores: ";
+adad num_scores;
+input num_scores;
+
+silsila scores = [0];
+
+adad i = 0;
+jabtak (i < num_scores)
+{
+    output "Enter score: ";
+    int entry;
+    input entry;
+    append(scores, entry);
+    i = i + 1;
 }
 
-while (count < max) {
-    count++;
-}
-count--;
+remove(scores, 0);
 
-for (count = 0; count < max; count++) {
-    if (count == 50) {
-        output count;
-    }
-}
+output "Did attendance meet requirement? (true/false): ";
+bool attendance_ok;
+dakhil attendance_ok;
 
-if (count != max && flag || done) {
-    flag = !done;
-}
+output "Enter bonus marks earned (decimal): ";
+kasr bonus;
+input bonus;
 
-if (count >= 1) {
-    done = (count > 0);
+agar (num_scores > 0 && scores[0] < max_score)
+{
+    scores[0] = scores[0] + power(2, 1);
 }
 
-int sum = count + max;
-int diff = count - max;
-int prod = count * max;
-int quot = count / max;
-int rem = count % max;
-int power = count ^ 2;
+adad total = 0;
+baraye (i = 0; i < num_scores; i++)
+{
+    total = total + scores[i];
+}
 
-int squared = square(count);
-int fact = factorial(5);
+adad remainder_check = total % 2;
+adad countdown = 3;
+jabtak (countdown > 0)
+{
+    countdown--;
+}
 
-input count;
-output sum;
-output squared;
-output fact;
+kasr average = 0.0;
+agar (num_scores > 0)
+{
+    average = (total + bonus) / num_scores;
+}
+warna
+{
+    average = 0.0;
+}
+
+harf grade;
+agar (average >= 90.0)
+{
+    grade = 'A';
+}
+warna agar (average >= 75.0)
+{
+    grade = 'B';
+}
+warna agar (average >= pass_threshold)
+{
+    grade = 'C';
+}
+warna
+{
+    grade = 'F';
+}
+
+bool passed = (average >= pass_threshold) && (grade != 'F') && attendance_ok;
+bool needs_review = !passed || !attendance_ok;
+
+khaarij "\nStudent: ";
+khaarij student_name;
+khaarij "\n";
+
+khaarij "Section: ";
+khaarij section;
+khaarij "\n";
+
+khaarij "Adjusted scores: ";
+khaarij scores;
+khaarij "\n";
+
+khaarij "Bonus marks: ";
+khaarij bonus;
+khaarij "\n";
+
+khaarij "Average: ";
+khaarij average;
+khaarij "\n";
+
+khaarij "Grade: ";
+khaarij grade;
+khaarij "\n";
+
+agar (passed)
+{
+    khaarij "Result: PASS\n";
+}
+warna
+{
+    khaarij "Result: FAIL\n";
+}
+
+agar (needs_review)
+{
+    khaarij "Flagged for manual review\n";
+}
+
+khaarij "2 to the power 3 (recursion check): ";
+output power(2, 3);
+output "\n";
+
+khaarij "2 ^ 3 (operator check): ";
+output 2 ^ 3;
+output "\n";
+
+khaarij "Total is even: ";
+output (remainder_check == 0);
+output "\n";
+
+khaarij "Countdown finished at: ";
+output countdown;
+output "\n";

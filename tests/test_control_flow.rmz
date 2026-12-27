@@ -1,0 +1,23 @@
+int i = 0;
+if (i == 0) output "then"; else output "else";
+if (i == 1) output "first";
+else if (i == 0) output "second";
+else output "third";
+while (i < 3)
+{
+    output i;
+    i++;
+}
+for (i = 10; i > 7; i--) output i;
+for (;i > 5;)
+{
+    i = i - 1;
+}
+output i;
+{
+    int i = 100;
+    output i;
+}
+output i;
+if (true) int i = 7;
+output i;

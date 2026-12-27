@@ -1,0 +1,19 @@
+int a = "text";
+string s = 5;
+int narrowed = 2.5;
+bool b = 1;
+a = true;
+array numbers = [1, "two"];
+array ints = [1];
+append(ints, "x");
+ints[0] = "y";
+ints["0"] = 1;
+if (1) output 1;
+while ("x") output 1;
+int f(int n)
+{
+    return "text";
+}
+f("x");
+f(1, 2);
+input ints;

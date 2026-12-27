@@ -1,0 +1,7 @@
+Lexical analysis passed: 10 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+runtime error (line 3): modulo by zero
+exit code: 1

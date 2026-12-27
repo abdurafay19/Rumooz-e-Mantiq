@@ -1,0 +1,4 @@
+Lexical analysis passed: 8 token(s).
+Syntax analysis failed: 1 error(s) found.
+  line 3: expected '}' to close block
+exit code: 1

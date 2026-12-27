@@ -1,0 +1,18 @@
+Lexical analysis passed: 115 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+then
+second
+0
+1
+2
+10
+9
+8
+5
+100
+5
+5
+exit code: 0

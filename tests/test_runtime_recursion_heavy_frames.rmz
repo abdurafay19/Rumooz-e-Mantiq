@@ -1,0 +1,7 @@
+int depth(int n)
+{
+    if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { if (n > 0) { return 1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + (depth(n - 1))))))))))))))))))))); } } } } } } } } } } } } } } } } } } } }
+    return 0;
+}
+output depth(100);
+output depth(5000);

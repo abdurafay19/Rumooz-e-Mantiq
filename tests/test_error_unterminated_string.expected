@@ -1,0 +1,3 @@
+Lexical analysis failed: 1 error(s) found.
+  line 1: unexpected character '"'
+exit code: 1

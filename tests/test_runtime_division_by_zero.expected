@@ -1,0 +1,8 @@
+Lexical analysis passed: 16 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+before
+runtime error (line 3): division by zero
+exit code: 1

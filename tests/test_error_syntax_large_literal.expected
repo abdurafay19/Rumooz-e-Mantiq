@@ -1,0 +1,4 @@
+Lexical analysis passed: 3 token(s).
+Syntax analysis failed: 1 error(s) found.
+  line 1: integer literal is too large
+exit code: 1

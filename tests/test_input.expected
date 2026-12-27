@@ -1,0 +1,13 @@
+Lexical analysis passed: 65 token(s).
+Syntax analysis passed.
+Semantic analysis passed.
+
+--- program output ---
+12
+3.25
+q
+true
+true
+two words
+5
+exit code: 0
