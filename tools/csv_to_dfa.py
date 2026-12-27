@@ -17,20 +17,23 @@ the lexer's char-to-symbol table must agree with. Re-run with --summary
 after editing the CSV to double check that order before wiring it in.
 
 Token values aren't hardcoded here: they're parsed straight out of the
-`enum token_type { ... }` block in lexer.c, in declaration order, so the
+`enum token_type { ... }` block in src/lexer.h, in declaration order, so the
 accept column's token names (e.g. "NOT_EQUAL") always resolve to whatever
 value that enum constant currently has. Add a token to the enum and the
 CSV can reference it immediately; typo it and this script tells you.
 
 Usage:
-    python3 csv_to_dfa.py "Transition Table.csv" -o dfa.bin
-    python3 csv_to_dfa.py "Transition Table.csv" --summary
+    python3 tools/csv_to_dfa.py src/transition_table.csv -o src/dfa.bin
+    python3 tools/csv_to_dfa.py src/transition_table.csv --no-write --summary
 """
 
 import argparse
 import csv
 import re
 import sys
+from pathlib import Path
+
+SRC_DIR = Path(__file__).resolve().parent.parent / "src"
 
 MAGIC = b"SMRTL"
 REJECT = 0xFF
@@ -174,9 +177,9 @@ def print_summary(symbol_labels, token_values, num_states, num_symbols, transiti
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("csv_path", help="path to the transition table CSV")
-    ap.add_argument("-o", "--output", default="dfa.bin", help="output binary path (default: dfa.bin)")
-    ap.add_argument("--lexer", default="lexer.c", help="path to lexer.c, used to resolve token names (default: lexer.c)")
-    ap.add_argument("--states", type=int, default=38, help="expected number of states (default: 38)")
+    ap.add_argument("-o", "--output", default=str(SRC_DIR / "dfa.bin"), help="output binary path (default: src/dfa.bin)")
+    ap.add_argument("--lexer", default=str(SRC_DIR / "lexer.h"), help="path to lexer.h, used to resolve token names (default: src/lexer.h)")
+    ap.add_argument("--states", type=int, default=40, help="expected number of states (default: 40)")
     ap.add_argument("--symbols", type=int, default=37, help="expected number of input-symbol columns (default: 37)")
     ap.add_argument("--summary", action="store_true", help="print a human-readable summary after compiling")
     ap.add_argument("--no-write", action="store_true", help="validate only, don't write the binary file")
