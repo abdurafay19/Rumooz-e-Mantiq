@@ -1,5 +1,6 @@
 #include "parser.h"
 
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -188,7 +189,12 @@ static struct ast_node *parse_primary(struct parser *p)
         {
             advance(p);
             struct ast_node *n = new_node(AST_INT_LITERAL, t->line_number);
+            errno = 0;
             n->int_value = strtol(t->lexeme, NULL, 10);
+            if (errno == ERANGE)
+            {
+                error_at(p, t->line_number, "integer literal is too large");
+            }
             return n;
         }
         case float_literal:
@@ -957,7 +963,11 @@ void print_ast(const struct ast_node *node, int indent)
             print_ast(node->expr, indent + 1);
             break;
         case AST_ASSIGN:
-            printf("Assign %s =\n", node->name);
+            printf("Assign %s%s =\n", node->name, node->right != NULL ? "[]" : "");
+            if (node->right != NULL)
+            {
+                print_indent(indent + 1); printf("index:\n"); print_ast(node->right, indent + 2);
+            }
             print_ast(node->expr, indent + 1);
             break;
         case AST_BINARY:

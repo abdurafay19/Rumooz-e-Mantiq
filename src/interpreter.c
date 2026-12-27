@@ -691,7 +691,7 @@ static void exec_input(struct interp *in, struct ast_node *node)
         case KW_BOOL:
         {
             char buf[16];
-            if (scanf(" %15s", buf) == 1) var->value.bool_val = (strcmp(buf, "true") == 0);
+            if (scanf(" %15s", buf) == 1) var->value.bool_val = (strcmp(buf, "true") == 0 || strcmp(buf, "raast") == 0);
             break;
         }
         case KW_STRING:

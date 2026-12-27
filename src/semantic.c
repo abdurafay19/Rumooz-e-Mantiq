@@ -255,6 +255,7 @@ static enum value_type check_remove_call(struct analyzer *a, struct ast_node *no
     {
         error_at(a, node->line_number, "remove's index must be an int, got %s", type_name(idx_type));
     }
+    if (sym->array_element_type == TYPE_ARRAY) a->last_array_elem = TYPE_ANY;
     return sym->array_element_type;
 }
 
@@ -384,7 +385,7 @@ static enum value_type check_expr(struct analyzer *a, struct ast_node *node)
                 error_at(a, node->line_number, "cannot assign a value of type %s to '%s' of type %s",
                           type_name(valtype), node->name, type_name(sym->type));
             }
-            else if (sym->type == TYPE_ARRAY && !type_compatible(sym->array_element_type, val_elem))
+            else if (valtype == TYPE_ARRAY && !type_compatible(sym->array_element_type, val_elem))
             {
                 error_at(a, node->line_number, "cannot assign an array of %s to '%s' (array of %s)",
                           type_name(val_elem), node->name, type_name(sym->array_element_type));
@@ -743,6 +744,10 @@ static void check_stmt(struct analyzer *a, struct ast_node *node)
             else if (sym->is_const)
             {
                 error_at(a, node->line_number, "cannot input into const '%s'", node->name);
+            }
+            else if (sym->type == TYPE_ARRAY)
+            {
+                error_at(a, node->line_number, "cannot input into array '%s'", node->name);
             }
             break;
         }
