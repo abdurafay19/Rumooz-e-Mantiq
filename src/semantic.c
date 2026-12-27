@@ -580,6 +580,13 @@ static bool all_paths_return(const struct ast_node *node)
     }
 }
 
+static void check_body(struct analyzer *a, struct ast_node *node)
+{
+    enter_scope(a);
+    check_stmt(a, node);
+    exit_scope(a);
+}
+
 static void check_stmt(struct analyzer *a, struct ast_node *node)
 {
     if (node == NULL) return;
@@ -665,8 +672,8 @@ static void check_stmt(struct analyzer *a, struct ast_node *node)
             {
                 error_at(a, node->line_number, "if condition must be bool, got %s", type_name(ct));
             }
-            check_stmt(a, node->then_branch);
-            check_stmt(a, node->else_branch);
+            check_body(a, node->then_branch);
+            check_body(a, node->else_branch);
             break;
         }
 
@@ -677,7 +684,7 @@ static void check_stmt(struct analyzer *a, struct ast_node *node)
             {
                 error_at(a, node->line_number, "while condition must be bool, got %s", type_name(ct));
             }
-            check_stmt(a, node->body);
+            check_body(a, node->body);
             break;
         }
 
@@ -693,7 +700,7 @@ static void check_stmt(struct analyzer *a, struct ast_node *node)
                 }
             }
             if (node->post != NULL) check_expr(a, node->post);
-            check_stmt(a, node->body);
+            check_body(a, node->body);
             break;
         }
 

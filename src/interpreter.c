@@ -610,6 +610,20 @@ static void exec_input(struct interp *in, struct ast_node *node)
     }
 }
 
+static void exec_body(struct interp *in, struct ast_node *node)
+{
+    if (node == NULL || node->type != AST_DECL)
+    {
+        exec_stmt(in, node);
+        return;
+    }
+    in->current = push_env(in->current);
+    exec_stmt(in, node);
+    struct env *body_env = in->current;
+    in->current = body_env->parent;
+    pop_env(body_env);
+}
+
 static void exec_stmt(struct interp *in, struct ast_node *node)
 {
     if (node == NULL || in->returning) return;
@@ -640,8 +654,8 @@ static void exec_stmt(struct interp *in, struct ast_node *node)
         case AST_IF:
         {
             struct value c = eval_expr(in, node->cond);
-            if (c.bool_val) exec_stmt(in, node->then_branch);
-            else exec_stmt(in, node->else_branch);
+            if (c.bool_val) exec_body(in, node->then_branch);
+            else exec_body(in, node->else_branch);
             break;
         }
 
@@ -650,7 +664,7 @@ static void exec_stmt(struct interp *in, struct ast_node *node)
             {
                 struct value c = eval_expr(in, node->cond);
                 if (!c.bool_val) break;
-                exec_stmt(in, node->body);
+                exec_body(in, node->body);
                 if (in->returning) break;
             }
             break;
@@ -669,7 +683,7 @@ static void exec_stmt(struct interp *in, struct ast_node *node)
                     struct value c = eval_expr(in, node->cond);
                     if (!c.bool_val) break;
                 }
-                exec_stmt(in, node->body);
+                exec_body(in, node->body);
                 if (in->returning) break;
                 if (node->post != NULL)
                 {
