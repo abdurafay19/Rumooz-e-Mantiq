@@ -3,6 +3,7 @@
 #include "semantic.h"
 #include "interpreter.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -67,7 +68,9 @@ int main(int argc, char *argv[])
         printf("Lexical analysis failed: %zu error(s) found.\n", lex_error_count);
         for (size_t i = 0; i < lex_error_count; i++)
         {
-            printf("  line %d: unexpected character '%c'\n", lex_errors[i].line_number, lex_errors[i].character);
+            unsigned char character = (unsigned char)lex_errors[i].character;
+            printf(isprint(character) ? "  line %d: unexpected character '%c'\n" : "  line %d: unexpected character '\\x%02X'\n",
+                   lex_errors[i].line_number, character);
         }
 
         for (size_t i = 0; i < token_count; i++)

@@ -7,8 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
-
-#define MAX_LINE_LENGTH 1024
+#include <sys/types.h>
 
 #define STATES 40
 #define INPUTS 37
@@ -143,10 +142,9 @@ static uint8_t char_to_symbol(char c)
     }
 }
 
-static bool simulate_dfa(const char *line, int line_number, struct token **tokens, int *token_count,
+static bool simulate_dfa(const char *line, size_t len, int line_number, struct token **tokens, int *token_count,
                           bool *had_error, char *error_char)
 {
-    size_t len = strlen(line);
     struct token *result = malloc(sizeof(struct token) * (len + 1));
     if (result == NULL)
     {
@@ -244,9 +242,11 @@ bool tokenize_file(const char *path, struct token **tokens, size_t *token_count,
     struct lex_error *all_errors = NULL;
     size_t err_count = 0, err_capacity = 0;
 
-    char line[MAX_LINE_LENGTH];
+    char *line = NULL;
+    size_t line_capacity = 0;
+    ssize_t line_length;
     int line_number = 0;
-    while (fgets(line, sizeof(line), source_file) != NULL)
+    while ((line_length = getline(&line, &line_capacity, source_file)) != -1)
     {
         line_number++;
 
@@ -255,7 +255,7 @@ bool tokenize_file(const char *path, struct token **tokens, size_t *token_count,
         bool had_error = false;
         char error_char = '\0';
 
-        if (!simulate_dfa(line, line_number, &line_tokens, &line_token_count, &had_error, &error_char))
+        if (!simulate_dfa(line, (size_t)line_length, line_number, &line_tokens, &line_token_count, &had_error, &error_char))
         {
             for (size_t i = 0; i < count; i++)
             {
@@ -263,6 +263,7 @@ bool tokenize_file(const char *path, struct token **tokens, size_t *token_count,
             }
             free(all_tokens);
             free(all_errors);
+            free(line);
             fclose(source_file);
             return false;
         }
@@ -291,7 +292,19 @@ bool tokenize_file(const char *path, struct token **tokens, size_t *token_count,
         free(line_tokens);
     }
 
+    bool read_failed = ferror(source_file);
+    free(line);
     fclose(source_file);
+    if (read_failed)
+    {
+        for (size_t i = 0; i < count; i++)
+        {
+            free(all_tokens[i].lexeme);
+        }
+        free(all_tokens);
+        free(all_errors);
+        return false;
+    }
 
     if (count == capacity)
     {
