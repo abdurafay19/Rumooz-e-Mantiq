@@ -676,6 +676,7 @@ static void exec_stmt(struct interp *in, struct ast_node *node)
         {
             struct value v = eval_expr(in, node->expr);
             print_value(&v);
+            printf("\n");
             value_free(&v);
             break;
         }

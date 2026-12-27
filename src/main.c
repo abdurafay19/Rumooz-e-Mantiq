@@ -45,6 +45,8 @@ static bool load_dfa_from_search_path(const char *program)
 
 int main(int argc, char *argv[])
 {
+    setvbuf(stdout, NULL, _IOLBF, BUFSIZ);
+
     if (!load_dfa_from_search_path(argv[0]))
     {
         return 1;
