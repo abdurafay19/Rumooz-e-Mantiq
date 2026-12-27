@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build with warnings as errors
+        run: make CFLAGS="-O2 -Werror"
+      - name: Check that dfa.bin matches the CSV
+        run: make dfa && git diff --exit-code -- src/dfa.bin
+      - name: Run tests
+        run: make test CFLAGS="-O2 -Werror"
