@@ -241,10 +241,7 @@ Each fixture's stdout, stderr and exit code are compared with its `.expected` fi
 
 ## Author
 
-**Abdul Rafay**, CS student at ITU and Computer Architecture TA.
-[LinkedIn](https://www.linkedin.com/in/abdurafay19/) · [GitHub](https://github.com/abdurafay19)
-
-Rumooz-e-Mantiq began as a group compiler course project with Zain, Hassan and Hasnain.
+Rumooz-e-Mantiq began as a group compiler course project with Abdul Rafay, Hassan Mujtaba, Hasnain Raza and Zain Gulzar
 
 ## License
 
