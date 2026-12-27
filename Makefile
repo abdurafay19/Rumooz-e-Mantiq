@@ -1,6 +1,5 @@
-CC ?= gcc
 CFLAGS ?= -O2
-CFLAGS += -std=gnu11 -Wall -Wextra
+override CFLAGS += -std=gnu11 -Wall -Wextra
 LDLIBS = -lm
 
 SOURCES = $(wildcard src/*.c)
