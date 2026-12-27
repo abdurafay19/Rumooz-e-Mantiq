@@ -262,6 +262,87 @@ static struct value call_function(struct interp *in, struct ast_node *decl, stru
 }
 
 
+static bool is_numeric(const struct value *v)
+{
+    return v->type == KW_INT || v->type == KW_FLOAT;
+}
+
+static double to_double(const struct value *v)
+{
+    return v->type == KW_FLOAT ? v->float_val : (double)v->int_val;
+}
+
+static long wrapping_subtract(long left, long right)
+{
+    return (long)((unsigned long)left - (unsigned long)right);
+}
+
+static long wrapping_multiply(long left, long right)
+{
+    return (long)((unsigned long)left * (unsigned long)right);
+}
+
+static long int_power(long base, long exponent)
+{
+    if (exponent < 0)
+    {
+        if (base == 1) return 1;
+        if (base == -1) return exponent % 2 == 0 ? 1 : -1;
+        return 0;
+    }
+
+    long result = 1;
+    for (; exponent > 0; exponent /= 2)
+    {
+        if (exponent % 2 == 1) result = wrapping_multiply(result, base);
+        base = wrapping_multiply(base, base);
+    }
+    return result;
+}
+
+static void check_divisor(enum token_type op, bool is_zero, int line)
+{
+    if (is_zero && (op == DIVIDE || op == MOD))
+    {
+        fprintf(stderr, "runtime error (line %d): %s by zero\n", line, op == DIVIDE ? "division" : "modulo");
+        exit(1);
+    }
+}
+
+static long int_arithmetic(enum token_type op, long left, long right, int line)
+{
+    check_divisor(op, right == 0, line);
+    if (op == POWER && left == 0 && right < 0)
+    {
+        check_divisor(DIVIDE, true, line);
+    }
+    switch (op)
+    {
+        case ADD: return (long)((unsigned long)left + (unsigned long)right);
+        case SUBTRACT: return wrapping_subtract(left, right);
+        case MULTIPLY: return wrapping_multiply(left, right);
+        case DIVIDE: return right == -1 ? wrapping_subtract(0, left) : left / right;
+        case MOD: return right == -1 ? 0 : left % right;
+        case POWER: return int_power(left, right);
+        default: return 0;
+    }
+}
+
+static double float_arithmetic(enum token_type op, double left, double right, int line)
+{
+    check_divisor(op, right == 0.0, line);
+    switch (op)
+    {
+        case ADD: return left + right;
+        case SUBTRACT: return left - right;
+        case MULTIPLY: return left * right;
+        case DIVIDE: return left / right;
+        case MOD: return fmod(left, right);
+        case POWER: return pow(left, right);
+        default: return 0;
+    }
+}
+
 static struct value eval_binary(struct interp *in, struct ast_node *node)
 {
     struct value l = eval_expr(in, node->left);
@@ -272,66 +353,38 @@ static struct value eval_binary(struct interp *in, struct ast_node *node)
     {
         case ADD: case SUBTRACT: case MULTIPLY: case DIVIDE: case MOD: case POWER:
         {
-            bool is_float = (l.type == KW_FLOAT || r.type == KW_FLOAT);
-            double lv = (l.type == KW_FLOAT) ? l.float_val : (double)l.int_val;
-            double rv = (r.type == KW_FLOAT) ? r.float_val : (double)r.int_val;
-            double out = 0;
-            switch (node->op)
+            if (l.type == KW_INT && r.type == KW_INT)
             {
-                case ADD: out = lv + rv; break;
-                case SUBTRACT: out = lv - rv; break;
-                case MULTIPLY: out = lv * rv; break;
-                case DIVIDE:
-                    if (rv == 0.0)
-                    {
-                        fprintf(stderr, "runtime error (line %d): division by zero\n", node->line_number);
-                        exit(1);
-                    }
-                    out = lv / rv;
-                    break;
-                case MOD:
-                    if (rv == 0.0)
-                    {
-                        fprintf(stderr, "runtime error (line %d): modulo by zero\n", node->line_number);
-                        exit(1);
-                    }
-                    out = is_float ? fmod(lv, rv) : (double)((long)lv % (long)rv);
-                    break;
-                case POWER:
-                    out = pow(lv, rv);
-                    break;
-                default: break;
+                result.type = KW_INT;
+                result.int_val = int_arithmetic(node->op, l.int_val, r.int_val, node->line_number);
             }
-            result.type = is_float ? KW_FLOAT : KW_INT;
-            if (is_float) result.float_val = out; else result.int_val = (long)out;
+            else
+            {
+                result.type = KW_FLOAT;
+                result.float_val = float_arithmetic(node->op, to_double(&l), to_double(&r), node->line_number);
+            }
             break;
         }
         case LESS_THAN: case LESS_THAN_EQUAL_TO: case GREATER_THAN: case GREATER_THAN_EQUAL_TO:
         {
-            double lv = (l.type == KW_FLOAT) ? l.float_val : (double)l.int_val;
-            double rv = (r.type == KW_FLOAT) ? r.float_val : (double)r.int_val;
-            bool b = false;
-            switch (node->op)
-            {
-                case LESS_THAN: b = lv < rv; break;
-                case LESS_THAN_EQUAL_TO: b = lv <= rv; break;
-                case GREATER_THAN: b = lv > rv; break;
-                case GREATER_THAN_EQUAL_TO: b = lv >= rv; break;
-                default: break;
-            }
+            bool both_int = (l.type == KW_INT && r.type == KW_INT);
+            double lv = to_double(&l);
+            double rv = to_double(&r);
+            bool less = both_int ? l.int_val < r.int_val : lv < rv;
+            bool greater = both_int ? l.int_val > r.int_val : lv > rv;
+            bool equal = both_int ? l.int_val == r.int_val : lv == rv;
             result.type = KW_BOOL;
-            result.bool_val = b;
+            result.bool_val = (node->op == LESS_THAN && less)
+                || (node->op == LESS_THAN_EQUAL_TO && (less || equal))
+                || (node->op == GREATER_THAN && greater)
+                || (node->op == GREATER_THAN_EQUAL_TO && (greater || equal));
             break;
         }
         case EQUAL_TO: case NOT_EQUAL:
         {
             bool eq;
-            if ((l.type == KW_INT || l.type == KW_FLOAT) && (r.type == KW_INT || r.type == KW_FLOAT))
-            {
-                double lv = (l.type == KW_FLOAT) ? l.float_val : (double)l.int_val;
-                double rv = (r.type == KW_FLOAT) ? r.float_val : (double)r.int_val;
-                eq = (lv == rv);
-            }
+            if (l.type == KW_INT && r.type == KW_INT) eq = (l.int_val == r.int_val);
+            else if (is_numeric(&l) && is_numeric(&r)) eq = (to_double(&l) == to_double(&r));
             else if (l.type == KW_CHAR) eq = (l.char_val == r.char_val);
             else if (l.type == KW_BOOL) eq = (l.bool_val == r.bool_val);
             else eq = (strcmp(l.string_val, r.string_val) == 0);
@@ -484,7 +537,7 @@ static struct value eval_expr(struct interp *in, struct ast_node *node)
             {
                 result.type = operand.type;
                 if (operand.type == KW_FLOAT) result.float_val = -operand.float_val;
-                else result.int_val = -operand.int_val;
+                else result.int_val = wrapping_subtract(0, operand.int_val);
             }
             value_free(&operand);
             return result;
@@ -500,7 +553,7 @@ static struct value eval_expr(struct interp *in, struct ast_node *node)
             }
             else
             {
-                var->value.int_val += (node->op == INCREMENT) ? 1 : -1;
+                var->value.int_val = wrapping_subtract(var->value.int_val, (node->op == INCREMENT) ? -1 : 1);
             }
             return old;
         }
