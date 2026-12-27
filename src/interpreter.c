@@ -5,6 +5,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/resource.h>
+
+#define MAX_CALL_DEPTH 1000
+#define MAX_STACK_BYTES (8UL * 1024 * 1024)
 
 struct value
 {
@@ -50,11 +54,15 @@ struct interp
 
     bool returning;
     struct value return_value;
+
+    int call_depth;
+    char *stack_base;
+    size_t stack_limit;
 };
 
 static struct value eval_expr(struct interp *in, struct ast_node *node);
 static void exec_stmt(struct interp *in, struct ast_node *node);
-static struct value call_function(struct interp *in, struct ast_node *decl, struct value *args, int arg_count);
+static struct value call_function(struct interp *in, struct ast_node *decl, struct value *args, int arg_count, int line);
 
 static char *dup_str(const char *s)
 {
@@ -218,8 +226,16 @@ static struct ast_node *find_func(struct interp *in, const char *name)
     return NULL;
 }
 
-static struct value call_function(struct interp *in, struct ast_node *decl, struct value *args, int arg_count)
+static struct value call_function(struct interp *in, struct ast_node *decl, struct value *args, int arg_count, int line)
 {
+    size_t stack_used = (size_t)labs(in->stack_base - (char *)__builtin_frame_address(0));
+    if (in->call_depth >= MAX_CALL_DEPTH || stack_used > in->stack_limit)
+    {
+        fprintf(stderr, "runtime error (line %d): maximum recursion depth exceeded\n", line);
+        exit(1);
+    }
+    in->call_depth++;
+
     struct env *frame = push_env(in->global);
     for (int i = 0; i < arg_count; i++)
     {
@@ -239,6 +255,7 @@ static struct value call_function(struct interp *in, struct ast_node *decl, stru
     in->current = saved_current;
     in->returning = saved_returning;
     in->return_value = saved_return_value;
+    in->call_depth--;
 
     pop_env(frame);
     return result;
@@ -535,7 +552,7 @@ static struct value eval_expr(struct interp *in, struct ast_node *node)
             {
                 args[i] = eval_expr(in, node->elements[i]);
             }
-            struct value result = call_function(in, find_func(in, node->name), args, n);
+            struct value result = call_function(in, find_func(in, node->name), args, n, node->line_number);
             free(args);
             return result;
         }
@@ -693,11 +710,24 @@ static void exec_stmt(struct interp *in, struct ast_node *node)
     }
 }
 
+static size_t usable_stack_size(void)
+{
+    struct rlimit limit;
+    size_t size = MAX_STACK_BYTES;
+    if (getrlimit(RLIMIT_STACK, &limit) == 0 && limit.rlim_cur != RLIM_INFINITY && limit.rlim_cur < size)
+    {
+        size = limit.rlim_cur;
+    }
+    return size / 4 * 3;
+}
+
 void interpret(struct ast_node *program)
 {
     struct interp in = {0};
     in.global = push_env(NULL);
     in.current = in.global;
+    in.stack_base = __builtin_frame_address(0);
+    in.stack_limit = usable_stack_size();
 
     for (int i = 0; i < program->stmt_count; i++)
     {
