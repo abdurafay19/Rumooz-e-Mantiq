@@ -5,10 +5,46 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#define MAX_PATH_LENGTH 4096
+
+static void path_beside_executable(const char *program, char *path)
+{
+    ssize_t length = readlink("/proc/self/exe", path, MAX_PATH_LENGTH - 1);
+    if (length < 0)
+    {
+        length = snprintf(path, MAX_PATH_LENGTH, "%s", program);
+        length = length < MAX_PATH_LENGTH ? length : MAX_PATH_LENGTH - 1;
+    }
+    path[length] = '\0';
+
+    char *slash = strrchr(path, '/');
+    size_t directory_length = slash != NULL ? (size_t)(slash - path) + 1 : 0;
+    snprintf(path + directory_length, MAX_PATH_LENGTH - directory_length, "dfa.bin");
+}
+
+static bool load_dfa_from_search_path(const char *program)
+{
+    char beside_executable[MAX_PATH_LENGTH];
+    path_beside_executable(program, beside_executable);
+
+    const char *override = getenv("RUMOOZ_DFA");
+    const char *candidates[] = {override, beside_executable, "dfa.bin"};
+    for (size_t i = 0; i < sizeof(candidates) / sizeof(candidates[0]); i++)
+    {
+        if (candidates[i] != NULL && access(candidates[i], R_OK) == 0)
+        {
+            return load_dfa(candidates[i]);
+        }
+    }
+    return load_dfa(override != NULL ? override : beside_executable);
+}
 
 int main(int argc, char *argv[])
 {
-    if (!load_dfa("dfa.bin"))
+    if (!load_dfa_from_search_path(argv[0]))
     {
         return 1;
     }

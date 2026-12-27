@@ -55,28 +55,58 @@ static enum token_type classify_identifier(const char *lexeme)
     return identifier;
 }
 
+static bool tables_are_valid(void)
+{
+    for (int state = 0; state < STATES; state++)
+    {
+        if (accept[state] != NOT_ACCEPTING && accept[state] >= TOKEN_EOF)
+        {
+            return false;
+        }
+        for (int input = 0; input < INPUTS; input++)
+        {
+            if (transitions[state][input] != REJECT && transitions[state][input] >= STATES)
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 bool load_dfa(const char *file)
 {
     FILE *dfa_file = fopen(file, "rb");
     if (dfa_file == NULL)
     {
-        printf("Error opening DFA file.\n");
+        printf("Error opening DFA file '%s'.\n", file);
         return false;
     }
 
-    uint8_t magic[5];
-    fread(magic, sizeof(uint8_t), 5, dfa_file);
-    if (magic[0] != 'S' || magic[1] != 'M' || magic[2] != 'R' || magic[3] != 'T' || magic[4] != 'L')
+    char magic[5];
+    bool complete = fread(magic, 1, sizeof(magic), dfa_file) == sizeof(magic);
+    if (complete && memcmp(magic, "SMRTL", sizeof(magic)) != 0)
     {
-        printf("Invalid DFA file format.\n");
+        printf("Invalid DFA file format in '%s'.\n", file);
         fclose(dfa_file);
         return false;
     }
 
-    fread(transitions, sizeof(uint8_t), STATES * INPUTS, dfa_file);
-    fread(accept, sizeof(uint8_t), STATES, dfa_file);
-
+    complete = complete
+        && fread(transitions, 1, sizeof(transitions), dfa_file) == sizeof(transitions)
+        && fread(accept, 1, sizeof(accept), dfa_file) == sizeof(accept);
     fclose(dfa_file);
+
+    if (!complete)
+    {
+        printf("DFA file '%s' is truncated.\n", file);
+        return false;
+    }
+    if (!tables_are_valid())
+    {
+        printf("DFA file '%s' is corrupt.\n", file);
+        return false;
+    }
     return true;
 }
 
