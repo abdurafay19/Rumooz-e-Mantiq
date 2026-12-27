@@ -234,7 +234,6 @@ Each fixture's stdout, stderr and exit code are compared with its `.expected` fi
 
 ## Roadmap
 
-- RV32I code generation backend, to compile Rumooz-e-Mantiq to RISC-V and run it on [the RV32IM core I'm building](https://github.com/abdurafay19/rv32im-pcpi-spec)
 - Declarations in `for` initializers
 - Short-circuit `&&` and `||`
 - Comments
