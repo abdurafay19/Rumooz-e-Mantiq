@@ -881,7 +881,7 @@ static const char *op_symbol(enum token_type t)
     }
 }
 
-static const char *type_keyword_name(enum token_type t)
+const char *type_keyword_name(enum token_type t)
 {
     switch (t)
     {

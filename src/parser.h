@@ -88,6 +88,8 @@ void parse_program(struct token *tokens, size_t token_count, struct ast_node **p
 
 void free_ast(struct ast_node *node);
 
+const char *type_keyword_name(enum token_type t);
+
 void print_ast(const struct ast_node *node, int indent);
 
 #endif

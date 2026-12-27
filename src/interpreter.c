@@ -133,6 +133,27 @@ static struct value coerce_value(struct value v, enum token_type target)
     return v;
 }
 
+static struct value convert_value(struct value v, enum token_type target, int line)
+{
+    v = coerce_value(v, target);
+    if (v.type != target)
+    {
+        fprintf(stderr, "runtime error (line %d): expected a value of type %s, got %s\n",
+                 line, type_keyword_name(target), type_keyword_name(v.type));
+        exit(1);
+    }
+    return v;
+}
+
+static void convert_int_array_to_float(struct value *array)
+{
+    for (int i = 0; i < array->item_count; i++)
+    {
+        array->items[i] = coerce_value(array->items[i], KW_FLOAT);
+    }
+    array->array_elem_type = KW_FLOAT;
+}
+
 static void print_value(const struct value *v)
 {
     switch (v->type)
@@ -239,7 +260,7 @@ static struct value call_function(struct interp *in, struct ast_node *decl, stru
     struct env *frame = push_env(in->global);
     for (int i = 0; i < arg_count; i++)
     {
-        declare_var(frame, decl->param_names[i], coerce_value(args[i], decl->param_types[i]));
+        declare_var(frame, decl->param_names[i], convert_value(args[i], decl->param_types[i], line));
     }
 
     struct env *saved_current = in->current;
@@ -250,7 +271,7 @@ static struct value call_function(struct interp *in, struct ast_node *decl, stru
 
     exec_stmt(in, decl->body);
 
-    struct value result = coerce_value(in->return_value, decl->decl_type);
+    struct value result = convert_value(in->return_value, decl->decl_type, line);
 
     in->current = saved_current;
     in->returning = saved_returning;
@@ -343,11 +364,32 @@ static double float_arithmetic(enum token_type op, double left, double right, in
     }
 }
 
+static void check_operands(const struct ast_node *node, const struct value *left, const struct value *right)
+{
+    bool valid = is_numeric(left) && is_numeric(right);
+    if (node->op == EQUAL_TO || node->op == NOT_EQUAL)
+    {
+        valid = valid || (left->type == right->type && left->type != KW_ARRAY);
+    }
+    else if (node->op == AND || node->op == OR)
+    {
+        valid = left->type == KW_BOOL && right->type == KW_BOOL;
+    }
+
+    if (!valid)
+    {
+        fprintf(stderr, "runtime error (line %d): invalid operand types %s and %s\n",
+                 node->line_number, type_keyword_name(left->type), type_keyword_name(right->type));
+        exit(1);
+    }
+}
+
 static struct value eval_binary(struct interp *in, struct ast_node *node)
 {
     struct value l = eval_expr(in, node->left);
     struct value r = eval_expr(in, node->right);
     struct value result = {0};
+    check_operands(node, &l, &r);
 
     switch (node->op)
     {
@@ -515,9 +557,13 @@ static struct value eval_expr(struct interp *in, struct ast_node *node)
                 return value_copy(&var->value.items[i]);
             }
 
-            enum token_type target_type = var->value.type;
+            v = convert_value(v, var->value.type, node->line_number);
+            if (v.type == KW_ARRAY && var->value.array_elem_type == KW_FLOAT && v.array_elem_type == KW_INT)
+            {
+                convert_int_array_to_float(&v);
+            }
             value_free(&var->value);
-            var->value = coerce_value(v, target_type);
+            var->value = v;
             return value_copy(&var->value);
         }
 
@@ -700,7 +746,7 @@ static void exec_stmt(struct interp *in, struct ast_node *node)
         case AST_DECL:
         {
             struct value v = node->expr != NULL ? eval_expr(in, node->expr) : default_value(node->decl_type);
-            declare_var(in->current, node->name, coerce_value(v, node->decl_type));
+            declare_var(in->current, node->name, convert_value(v, node->decl_type, node->line_number));
             break;
         }
 
